@@ -1,124 +1,82 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Create User') }}</div>
+<div class="container py-4">
 
-                <div class="card-body">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+
+                    {{-- Header --}}
+                    <div class="mb-4">
+                        <h3 class="fw-bold mb-1">Create User</h3>
+                        <p class="text-muted mb-0">Add a new user and assign roles</p>
+                    </div>
+
                     <form method="POST" action="{{ route('users.store') }}">
                         @csrf
 
-                        {{-- First Name --}}
-                        <div class="row mb-3">
-                            <label for="first_name" class="col-md-4 col-form-label text-md-end">
-                                {{ __('First Name') }}
-                            </label>
+                        <div class="row g-3">
 
+                            {{-- First Name --}}
                             <div class="col-md-6">
-                                <input id="first_name" type="text"
-                                    class="form-control @error('first_name') is-invalid @enderror"
-                                    name="first_name" value="{{ old('first_name') }}" required>
-
+                                <label class="form-label">First Name</label>
+                                <input type="text"
+                                       name="first_name"
+                                       value="{{ old('first_name') }}"
+                                       class="form-control @error('first_name') is-invalid @enderror"
+                                       required>
                                 @error('first_name')
-                                    <span class="invalid-feedback"><strong>{{ $message }}</strong></span>
+                                    <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
-                        </div>
 
-                        {{-- Last Name --}}
-                        <div class="row mb-3">
-                            <label for="last_name" class="col-md-4 col-form-label text-md-end">
-                                {{ __('Last Name') }}
-                            </label>
-
+                            {{-- Last Name --}}
                             <div class="col-md-6">
-                                <input id="last_name" type="text"
-                                    class="form-control @error('last_name') is-invalid @enderror"
-                                    name="last_name" value="{{ old('last_name') }}" required>
-
+                                <label class="form-label">Last Name</label>
+                                <input type="text"
+                                       name="last_name"
+                                       value="{{ old('last_name') }}"
+                                       class="form-control @error('last_name') is-invalid @enderror"
+                                       required>
                                 @error('last_name')
-                                    <span class="invalid-feedback"><strong>{{ $message }}</strong></span>
+                                    <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
-                        </div>
 
-                        {{-- Email --}}
-                        <div class="row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-end">
-                                {{ __('Email Address') }}
-                            </label>
-
-                            <div class="col-md-6">
-                                <input id="email" type="email"
-                                    class="form-control @error('email') is-invalid @enderror"
-                                    name="email" value="{{ old('email') }}" required>
-
+                            {{-- Email --}}
+                            <div class="col-12">
+                                <label class="form-label">Email Address</label>
+                                <input type="email"
+                                       name="email"
+                                       value="{{ old('email') }}"
+                                       class="form-control @error('email') is-invalid @enderror"
+                                       required>
                                 @error('email')
-                                    <span class="invalid-feedback"><strong>{{ $message }}</strong></span>
+                                    <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
-                        </div>
 
-                        {{-- Contact Number --}}
-                        <div class="row mb-3">
-                            <label for="contact_number" class="col-md-4 col-form-label text-md-end">
-                                {{ __('Contact Number') }}
-                            </label>
-
+                            {{-- Contact --}}
                             <div class="col-md-6">
-                                <input id="contact_number" type="text"
-                                    class="form-control @error('contact_number') is-invalid @enderror"
-                                    name="contact_number" value="{{ old('contact_number') }}">
-
+                                <label class="form-label">Contact Number</label>
+                                <input type="text"
+                                       name="contact_number"
+                                       value="{{ old('contact_number') }}"
+                                       class="form-control @error('contact_number') is-invalid @enderror">
                                 @error('contact_number')
-                                    <span class="invalid-feedback"><strong>{{ $message }}</strong></span>
+                                    <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
-                        </div>
 
-                        {{-- Password --}}
-                        <div class="row mb-3">
-                            <label for="password" class="col-md-4 col-form-label text-md-end">
-                                {{ __('Password') }}
-                            </label>
-
+                            {{-- Role --}}
                             <div class="col-md-6">
-                                <input id="password" type="password"
-                                    class="form-control @error('password') is-invalid @enderror"
-                                    name="password" required>
-
-                                @error('password')
-                                    <span class="invalid-feedback"><strong>{{ $message }}</strong></span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        {{-- Confirm Password --}}
-                        <div class="row mb-3">
-                            <label for="password_confirmation" class="col-md-4 col-form-label text-md-end">
-                                {{ __('Confirm Password') }}
-                            </label>
-
-                            <div class="col-md-6">
-                                <input id="password_confirmation" type="password"
-                                    class="form-control" name="password_confirmation" required>
-                            </div>
-                        </div>
-
-                        {{-- Role --}}
-                        <div class="row mb-3">
-                            <label for="role" class="col-md-4 col-form-label text-md-end">
-                                {{ __('Role') }}
-                            </label>
-
-                            <div class="col-md-6">
-                                <select id="role"
-                                    class="form-control @error('role') is-invalid @enderror"
-                                    name="role">
-                                    <option value="">Select a role</option>
+                                <label class="form-label">Role</label>
+                                <select name="role"
+                                        class="form-select @error('role') is-invalid @enderror">
+                                    <option value="">Select role</option>
                                     @foreach($roles as $role)
                                         <option value="{{ $role->id }}"
                                             {{ old('role') == $role->id ? 'selected' : '' }}>
@@ -126,29 +84,51 @@
                                         </option>
                                     @endforeach
                                 </select>
-
                                 @error('role')
-                                    <span class="invalid-feedback"><strong>{{ $message }}</strong></span>
+                                    <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
+
+                            {{-- Password --}}
+                            <div class="col-md-6">
+                                <label class="form-label">Password</label>
+                                <input type="password"
+                                       name="password"
+                                       class="form-control @error('password') is-invalid @enderror"
+                                       required>
+                                @error('password')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            {{-- Confirm Password --}}
+                            <div class="col-md-6">
+                                <label class="form-label">Confirm Password</label>
+                                <input type="password"
+                                       name="password_confirmation"
+                                       class="form-control"
+                                       required>
+                            </div>
+
                         </div>
 
-                        {{-- Buttons --}}
-                        <div class="row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Create User') }}
-                                </button>
-                                <a href="{{ route('users.index') }}" class="btn btn-secondary">
-                                    Cancel
-                                </a>
-                            </div>
+                        {{-- Actions --}}
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a href="{{ route('users.index') }}" class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Create User
+                            </button>
                         </div>
 
                     </form>
+
                 </div>
             </div>
+
         </div>
     </div>
+
 </div>
 @endsection

@@ -6,10 +6,11 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\BusController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\BookingController;
 
 // Public Routes
 Route::get('/', function () {
-    return view('welcome');
+    return view('home');
 });
 
 // Public bus search
@@ -23,6 +24,15 @@ Route::middleware('auth')->group(function () {
     // Dashboard
     Route::get('/home', [HomeController::class, 'index'])
         ->name('home');
+
+    Route::get('/profile', [UserController::class, 'myProfile'])
+        ->name('profile.show');
+
+    Route::get('/profile/edit', [UserController::class, 'editMyProfile'])
+        ->name('profile.edit');
+
+    Route::put('/profile', [UserController::class, 'updateMyProfile'])
+        ->name('profile.update');
 
     // Bus Management
     Route::middleware('can:manage buses')
@@ -39,7 +49,6 @@ Route::middleware('auth')->group(function () {
             Route::delete('/{bus}', [BusController::class, 'destroy'])->name('destroy');
         });
 
-    // User Management
     Route::middleware('can:manage users')
         ->prefix('users')
         ->name('users.')
@@ -48,11 +57,21 @@ Route::middleware('auth')->group(function () {
             Route::get('/', [UserController::class, 'index'])->name('index');
             Route::get('/create', [UserController::class, 'create'])->name('create');
             Route::post('/', [UserController::class, 'store'])->name('store');
+
+            Route::get('/{user}/assign-roles', [UserController::class, 'editRoles'])
+                ->name('roles.edit')
+                ->middleware('can:assign roles');
+
+            Route::put('/{user}/assign-roles', [UserController::class, 'updateRoles'])
+                ->name('roles.update')
+                ->middleware('can:assign roles');
+
             Route::get('/{user}', [UserController::class, 'show'])->name('show');
             Route::get('/{user}/edit', [UserController::class, 'edit'])->name('edit');
             Route::put('/{user}', [UserController::class, 'update'])->name('update');
             Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
         });
+
 
     // Role Management 
     Route::middleware('can:manage roles')
@@ -68,4 +87,21 @@ Route::middleware('auth')->group(function () {
             Route::put('/{role}', [RoleController::class, 'update'])->name('update');
             Route::delete('/{role}', [RoleController::class, 'destroy'])->name('destroy');
         });
+
+    // Booking Management
+    Route::prefix('bookings')->name('bookings.')->group(function () {
+
+        // User Routes
+        Route::get('/my', [BookingController::class, 'myBookings'])->name('my');
+        Route::get('/create/{bus}', [BookingController::class, 'create'])->name('create');
+        Route::post('/', [BookingController::class, 'store'])->name('store');
+        Route::get('/{booking}', [BookingController::class, 'show'])->name('show');
+        Route::delete('/{booking}/cancel', [BookingController::class, 'cancel'])->name('cancel');
+
+        // Admin Routes
+        Route::middleware('can:manage bookings')->group(function () {
+            Route::get('/', [BookingController::class, 'index'])->name('index');
+            Route::get('/bus/{bus}', [BookingController::class, 'adminBookingsByBus'])->name('by-bus');
+        });
+    });
 });

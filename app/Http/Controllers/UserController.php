@@ -13,6 +13,8 @@ use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
 
 class UserController extends Controller
 {
@@ -86,16 +88,14 @@ class UserController extends Controller
 
             $validated['password'] = Hash::make($validated['password']);
 
-            $roleId = $validated['role'] ?? null;
+            $roleName = $validated['role'] ?? 'user';
             unset($validated['role']);
 
             $user = User::create($validated);
 
-            if ($roleId) {
-                $role = Role::find($roleId);
-                if ($role) {
-                    $user->assignRole($role);
-                }
+            $role = Role::where('name', $roleName)->first();
+            if ($role) {
+                $user->assignRole($role);
             }
 
             DB::commit();
@@ -115,6 +115,7 @@ class UserController extends Controller
                 ->with('error', 'Failed to create user. Please try again.');
         }
     }
+
 
     /**
      * Show the user edit form.
@@ -201,5 +202,74 @@ class UserController extends Controller
             return redirect()->back()
                 ->with('error', 'Failed to delete user. Please try again.');
         }
+    }
+
+    /**
+     * Show the form for assigning one or more roles to a user.
+     */
+    public function editRoles(User $user): View
+    {
+
+        $roles = Role::select('id', 'name')->get();
+
+        return view('users.assign-roles', compact('user', 'roles'));
+    }
+
+    /**
+     * Update the roles assigned to a specific user.
+     */
+    public function updateRoles(Request $request, User $user): RedirectResponse
+    {
+        $request->validate([
+            'roles' => 'array'
+        ]);
+
+        $user->syncRoles($request->roles ?? []);
+
+        return redirect()
+            ->route('users.index')
+            ->with('success', 'Roles assigned successfully');
+    }
+
+    /**
+     * Display the authenticated user's profile with roles and bookings.
+     */
+    public function myProfile(): View
+    {
+        $user = Auth::user()
+            ->load(['roles:id,name', 'bookings']);
+
+        return view('profile.show', compact('user'));
+    }
+
+    /**
+     * Show user's edit profile.
+     */
+    public function editMyProfile(): View
+    {
+        $user = Auth::user();
+        return view('profile.edit', compact('user'));
+    }
+
+    /**
+     * Update authenticated user's profile.
+     */
+    public function updateMyProfile(UpdateUserRequest $request): RedirectResponse
+    {
+        $user = Auth::user();
+
+        $data = $request->validated();
+
+        if (!empty($data['password'])) {
+            $data['password'] = bcrypt($data['password']);
+        } else {
+            unset($data['password']);
+        }
+
+        $user->update($data);
+
+        return redirect()
+            ->route('profile.show')
+            ->with('success', 'Profile updated successfully');
     }
 }

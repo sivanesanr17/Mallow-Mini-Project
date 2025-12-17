@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('buses', function (Blueprint $table) {
             $table->id();
+            $table->string('bus_name');
             $table->string('bus_type');
             $table->string('origin');
             $table->string('destination');

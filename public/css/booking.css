@@ -1,0 +1,315 @@
+/* ================= BOOKINGS PAGE ================= */
+
+.bookings-page {
+    padding: 3rem 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.bookings-container {
+    width: 100%;
+    max-width: 1100px;
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #0a0a0a;
+}
+
+/* ================= ALERT ================= */
+
+.alert-success {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 0.9rem 1.2rem;
+    border-radius: 0.75rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+/* ================= TABLE ================= */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.modern-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.modern-table thead {
+    background-color: #f3f4f6;
+}
+
+.modern-table th,
+.modern-table td {
+    padding: 0.9rem 1rem;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.modern-table th {
+    font-weight: 700;
+    color: #0a0a0a;
+}
+
+.modern-table tbody tr {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.modern-table tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* ================= SEATS ================= */
+
+.seats-cell {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.seat-badge {
+    background-color: #e0e7ff;
+    color: #1e3a8a;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* ================= STATUS ================= */
+
+.status-badge {
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-badge.paid {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-badge.pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-badge.failed {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* ================= ACTIONS ================= */
+
+.action-cell {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.btn-view {
+    padding: 0.4rem 0.9rem;
+    background-color: #2887ff;
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-view:hover {
+    background-color: #2476da;
+}
+
+.btn-cancel {
+    padding: 0.4rem 0.9rem;
+    background-color: #ef4444;
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-cancel:hover {
+    background-color: #dc2626;
+}
+
+/* ================= EMPTY ================= */
+
+.no-data {
+    text-align: center;
+    padding: 2rem;
+    font-weight: 600;
+    color: #6b7280;
+}
+/* ================= BOOKING DETAILS ================= */
+
+.booking-details-page {
+    padding: 3rem 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.booking-details-card {
+    width: 100%;
+    max-width: 700px;
+    background-color: #ffffff;
+    padding: 2.5rem;
+    border-radius: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* ================= HEADER ================= */
+
+.booking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.booking-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0a0a0a;
+}
+
+.booking-id {
+    background-color: #e0e7ff;
+    color: #1e3a8a;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+/* ================= INFO ================= */
+
+.booking-info {
+    display: grid;
+    gap: 1rem;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.9rem 1.2rem;
+    background-color: #f3f4f6;
+    border-radius: 1rem;
+    font-size: 0.95rem;
+}
+
+.info-row span {
+    color: #6b7280;
+    font-weight: 600;
+}
+
+.info-row strong {
+    color: #0a0a0a;
+    font-weight: 700;
+}
+
+/* ================= STATUS ================= */
+
+.status {
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+}
+
+.status.paid {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status.pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status.failed {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* ================= DIVIDER ================= */
+
+.divider {
+    margin: 2rem 0;
+    border: none;
+    height: 1px;
+    background-color: #e5e7eb;
+}
+
+/* ================= SEATS ================= */
+
+.section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+}
+
+.seats-list {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.seat-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.2rem;
+    background-color: #f9fafb;
+    border-radius: 1rem;
+}
+
+.seat-number {
+    background-color: #2887ff;
+    color: #ffffff;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.passenger-name {
+    font-weight: 600;
+    color: #374151;
+}
+
+/* ================= ACTION ================= */
+
+.cancel-form {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.btn-cancel {
+    padding: 0.8rem 2rem;
+    background-color: #ef4444;
+    color: #ffffff;
+    border-radius: 999px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-cancel:hover {
+    background-color: #dc2626;
+}

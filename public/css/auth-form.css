@@ -1,0 +1,125 @@
+/* ================= AUTH PAGES ================= */
+.auth {
+    min-height: calc(100vh - 90px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.auth__container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth__card {
+    background-color: #ffffff;
+    padding: 2.5rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.auth__title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.auth__subtitle {
+    color: #737373; /* text-light */
+    margin-bottom: 2rem;
+}
+
+.auth__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.auth__group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.auth__group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+.auth__group input:focus {
+    border-color: #2887ff; /* primary-color */
+}
+
+.auth__options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+.auth__success {
+    background-color: #d1fae5; /* light green background */
+    color: #065f46; /* dark green text */
+    border: 1px solid #10b981; /* green border */
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.auth__link {
+    color: #2887ff; /* primary-color */
+    font-weight: 600;
+}
+
+.auth__btn {
+    margin-top: 1rem;
+    width: 100%;
+}
+
+.auth__footer {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.auth__footer a {
+    color: #2887ff; /* primary-color */
+    font-weight: 700;
+}
+
+/* ================= ERROR STATES ================= */
+.auth__error {
+    color: #e63946;
+    font-size: 0.85rem;
+}
+
+.is-invalid {
+    border-color: #e63946;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    padding: 0.75rem 1.5rem;
+    outline: none;
+    border: none;
+    font-size: 1rem;
+    white-space: nowrap;
+    color: #ffffff;
+    background-color: #2887ff; /* primary-color */
+    border-radius: 5rem;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #2476da; /* primary-color-dark */
+}

@@ -13,6 +13,7 @@ class Bus extends Model
      * @var array<int, string>
      */
     protected $fillable = [
+        'bus_name',
         'bus_type',
         'origin',
         'destination',

@@ -19,11 +19,10 @@ class StoreUserRequest extends FormRequest
             
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
 
-            'contact_number' => ['nullable', 'string', 'max:20'],
+            'contact_number' => ['nullable', 'digits:10'],
 
             'password' => ['required', 'string', 'min:8', 'confirmed'],
 
-            'role' => ['nullable', 'exists:roles,id'],
         ];
     }
 }

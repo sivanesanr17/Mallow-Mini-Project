@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Auth;
 
 class UpdateUserRequest extends FormRequest
 {
@@ -23,14 +24,13 @@ class UpdateUserRequest extends FormRequest
                 'string',
                 'email',
                 'max:255',
-                Rule::unique('users', 'email')->ignore($this->route('user')->id),
+                Rule::unique('users', 'email')->ignore(
+                    $this->route('user')->id
+                ),
             ],
 
-            'contact_number' => ['nullable', 'string', 'max:20'],
-
+            'contact_number' => ['nullable', 'digits:10'],
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
-
-            'role' => ['nullable', 'exists:roles,id'],
         ];
     }
 }

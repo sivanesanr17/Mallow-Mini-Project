@@ -14,13 +14,14 @@ class StoreBusRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'bus_name' => 'required|string|max:100',
             'bus_type' => 'required|string|max:255',
             'origin' => 'required|string|max:255',
             'destination' => 'required|string|max:255',
             'departure_time' => 'required|date_format:H:i',
             'arrival_time' => 'required|date_format:H:i|after:departure_time',
             'price_per_seat' => 'required|numeric|min:0',
-            'total_seats' => 'required|integer|min:1',
+            'total_seats' => 'required|integer|min:5|max:70|multiple_of:5',
         ];
     }
 }

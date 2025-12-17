@@ -40,9 +40,12 @@ class ResetPasswordMail extends Mailable
      */
     public function content(): Content
     {
-        return new Content(
-            view: 'mails.reset-password',
-        );
+    return new Content(
+        view: 'mails.reset-password',
+        with: [
+            'user'  => $this->user
+        ],
+    );
     }
 
     /**

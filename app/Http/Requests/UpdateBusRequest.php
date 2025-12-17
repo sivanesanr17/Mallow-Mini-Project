@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use App\Rules\SeatCapacityRule;
+
 class UpdateBusRequest extends FormRequest
 {
     /**
@@ -14,6 +15,7 @@ class UpdateBusRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'bus_name' => 'required|string|max:100',
             'bus_type' => 'required|string|max:255',
             'origin' => 'required|string|max:255',
             'destination' => 'required|string|max:255',
@@ -23,8 +25,9 @@ class UpdateBusRequest extends FormRequest
             'total_seats' => [
                 'required',
                 'integer',
-                'min:1',
-                'max:100',
+                'min:5',
+                'max:70',
+                'multiple_of:5', 
                 new SeatCapacityRule($this->bus),
             ],
         ];
