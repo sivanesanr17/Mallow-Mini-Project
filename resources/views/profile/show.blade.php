@@ -1,70 +1,65 @@
-{{-- resources/views/profile.blade.php --}}
 @extends('layouts.app')
-@section('styles')
-<link rel="stylesheet" href="{{ asset('css/profile.css') }}">
-@endsection
+
+@section('title', 'BlueBus | Profile')
+
 @section('content')
-<section class="section__container profile__container">
-    <div class="profile__card">
-{{-- Header --}}
-<div class="profile__header">
-    <div class="profile__avatar">
-        {{ strtoupper(substr(Auth::user()->first_name, 0, 1)) }}
-    </div>
-    <h2 class="profile__name">
-        {{ Auth::user()->first_name }} {{ Auth::user()->last_name }}
-    </h2>
-    <p class="profile__email">
-        {{ Auth::user()->email }}
-    </p>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
 
-    {{-- Roles as badges --}}
-    <div class="profile__roles mt-2">
-        @foreach(Auth::user()->roles as $role)
-            <span class="badge badge-primary">{{ ucfirst($role->name) }}</span>
-        @endforeach
-    </div>
-</div>
+                <div class="card shadow-lg">
+                    <div class="card-body p-5">
 
+                        {{-- Header --}}
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
+                                style="width: 80px; height: 80px; font-size: 2rem;">
+                                {{ strtoupper(substr($user->first_name, 0, 1)) }}
+                            </div>
+                            <div>
+                                <h3 class="fw-bold mb-1">{{ $user->first_name }} {{ $user->last_name }}</h3>
+                                <p class="text-muted mb-0">{{ $user->email }}</p>
 
-        {{-- Details --}}
-        <div class="profile__details">
-            <div class="profile__row">
-                <span>Full Name</span>
-                <strong>{{ Auth::user()->first_name }} {{ Auth::user()->last_name }}</strong>
-            </div>
+                                {{-- Roles as badges --}}
+                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                    @foreach ($user->roles as $role)
+                                        <span class="badge bg-secondary">{{ ucfirst($role->name) }}</span>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
 
-            <div class="profile__row">
-                <span>Email</span>
-                <strong>{{ Auth::user()->email }}</strong>
-            </div>
+                        {{-- Details --}}
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between py-2">
+                                <span class="text-muted">Full Name</span>
+                                <strong>{{ $user->first_name }} {{ $user->last_name }}</strong>
+                            </div>
+                            <div class="d-flex justify-content-between py-2">
+                                <span class="text-muted">Email</span>
+                                <strong>{{ $user->email }}</strong>
+                            </div>
+                            <div class="d-flex justify-content-between py-2">
+                                <span class="text-muted">Contact Number</span>
+                                <strong>{{ $user->contact_number ?? 'Not provided' }}</strong>
+                            </div>
+                            <div class="d-flex justify-content-between py-2">
+                                <span class="text-muted">Total Bookings</span>
+                                <strong>{{ $user->bookings->count() }}</strong>
+                            </div>
+                        </div>
 
-            <div class="profile__row">
-                <span>Contact Number</span>
-                <strong>{{ Auth::user()->contact_number ?? 'Not provided' }}</strong>
-            </div>
+                        {{-- Actions --}}
+                        <div class="mt-4 pt-3 border-top text-end">
+                            <a href="{{ route('profile.edit') }}" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-pencil-square me-2"></i>Edit Profile
+                            </a>
+                        </div>
 
-            {{-- Number of Bookings --}}
-            <div class="profile__row">
-                <span>Total Bookings</span>
-                <strong>{{ Auth::user()->bookings->count() }}</strong>
+                    </div>
+                </div>
+
             </div>
         </div>
-
-        {{-- Actions --}}
-        <div class="profile__actions">
-            <a href="{{ route('profile.edit') }}" class="btn btn-outline">
-                Edit Profile
-            </a>
-
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="btn btn-danger">
-                    Logout
-                </button>
-            </form>
-        </div>
-
     </div>
-</section>
 @endsection

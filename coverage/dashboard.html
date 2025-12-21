@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for C:\Users\cnpsh\repos\mini-project\app</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="_css/bootstrap.min.css?v=11.0.11" rel="stylesheet" type="text/css">
+  <link href="_css/nv.d3.min.css?v=11.0.11" rel="stylesheet" type="text/css">
+  <link href="_css/style.css?v=11.0.11" rel="stylesheet" type="text/css">
+  <link href="_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="index.html">C:\Users\cnpsh\repos\mini-project\app</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/Auth/ConfirmPasswordController.php.html#8">App\Http\Controllers\Auth\ConfirmPasswordController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Auth/ResetPasswordController.php.html#8">App\Http\Controllers\Auth\ResetPasswordController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/HomeController.php.html#8">App\Http\Controllers\HomeController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/ReportController.php.html#10">App\Http\Controllers\ReportController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/BusSearchRequest.php.html#7">App\Http\Requests\BusSearchRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/UpdateUserRequest.php.html#10">App\Http\Requests\UpdateUserRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/SendAdminBookingMail.php.html#11">App\Jobs\SendAdminBookingMail</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/SendUserTicketMail.php.html#11">App\Jobs\SendUserTicketMail</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/NotifyAdminListenerCancel.php.html#11">App\Listeners\NotifyAdminListenerCancel</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/NotifyAdminsListener.php.html#9">App\Listeners\NotifyAdminsListener</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/SendBusCancelledMail.php.html#9">App\Listeners\SendBusCancelledMail</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/SendUserTicketListener.php.html#9">App\Listeners\SendUserTicketListener</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/AdminBookingNotification.php.html#12">App\Mail\AdminBookingNotification</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/AdminDeletedNotification.php.html#12">App\Mail\AdminDeletedNotification</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/BusCancelledMail.php.html#14">App\Mail\BusCancelledMail</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/ResetPasswordMail.php.html#12">App\Mail\ResetPasswordMail</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/UserTicketMail.php.html#12">App\Mail\UserTicketMail</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BusAvailabilityService.php.html#8">App\Services\BusAvailabilityService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/SeatGeneratorService.php.html#7">App\Services\SeatGeneratorService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/BusCancelled.php.html#13">App\Events\BusCancelled</a></td><td class="text-right">25%</td></tr>
+       <tr><td><a href="Http/Controllers/UserController.php.html#17">App\Http\Controllers\UserController</a></td><td class="text-right">25%</td></tr>
+       <tr><td><a href="Http/Controllers/BusController.php.html#19">App\Http\Controllers\BusController</a></td><td class="text-right">38%</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#13">App\Http\Controllers\RoleController</a></td><td class="text-right">50%</td></tr>
+       <tr><td><a href="Models/Seat.php.html#9">App\Models\Seat</a></td><td class="text-right">50%</td></tr>
+       <tr><td><a href="Http/Controllers/BookingController.php.html#16">App\Http\Controllers\BookingController</a></td><td class="text-right">73%</td></tr>
+       <tr><td><a href="Models/User.php.html#14">App\Models\User</a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="Rules/PreventSeatChangeIfBooked.php.html#9">App\Rules\PreventSeatChangeIfBooked</a></td><td class="text-right">83%</td></tr>
+       <tr><td><a href="Rules/SeatCapacityRule.php.html#9">App\Rules\SeatCapacityRule</a></td><td class="text-right">83%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/UserController.php.html#17">App\Http\Controllers\UserController</a></td><td class="text-right">185</td></tr>
+       <tr><td><a href="Services/SeatGeneratorService.php.html#7">App\Services\SeatGeneratorService</a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="Http/Controllers/ReportController.php.html#10">App\Http\Controllers\ReportController</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Http/Controllers/BusController.php.html#19">App\Http\Controllers\BusController</a></td><td class="text-right">44</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#13">App\Http\Controllers\RoleController</a></td><td class="text-right">26</td></tr>
+       <tr><td><a href="Http/Controllers/BookingController.php.html#16">App\Http\Controllers\BookingController</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Listeners/SendBusCancelledMail.php.html#9">App\Listeners\SendBusCancelledMail</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Jobs/SendAdminBookingMail.php.html#11">App\Jobs\SendAdminBookingMail</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Listeners/NotifyAdminListenerCancel.php.html#11">App\Listeners\NotifyAdminListenerCancel</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Rules/PreventSeatChangeIfBooked.php.html#9">App\Rules\PreventSeatChangeIfBooked</a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="Rules/SeatCapacityRule.php.html#9">App\Rules\SeatCapacityRule</a></td><td class="text-right">3</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Events/BusCancelled.php.html#32"><abbr title="App\Events\BusCancelled::broadcastOn">broadcastOn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Auth/ConfirmPasswordController.php.html#35"><abbr title="App\Http\Controllers\Auth\ConfirmPasswordController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Auth/ResetPasswordController.php.html#33"><abbr title="App\Http\Controllers\Auth\ResetPasswordController::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BusController.php.html#33"><abbr title="App\Http\Controllers\BusController::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/HomeController.php.html#13"><abbr title="App\Http\Controllers\HomeController::index">index</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/ReportController.php.html#12"><abbr title="App\Http\Controllers\ReportController::index">index</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/ReportController.php.html#23"><abbr title="App\Http\Controllers\ReportController::filteredBookings">filteredBookings</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/ReportController.php.html#47"><abbr title="App\Http\Controllers\ReportController::exportPdf">exportPdf</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#72"><abbr title="App\Http\Controllers\RoleController::show">show</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/UserController.php.html#31"><abbr title="App\Http\Controllers\UserController::show">show</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/UserController.php.html#43"><abbr title="App\Http\Controllers\UserController::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/UserController.php.html#104"><abbr title="App\Http\Controllers\UserController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/UserController.php.html#180"><abbr title="App\Http\Controllers\UserController::editRoles">editRoles</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/UserController.php.html#191"><abbr title="App\Http\Controllers\UserController::updateRoles">updateRoles</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/UserController.php.html#218"><abbr title="App\Http\Controllers\UserController::editMyProfile">editMyProfile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/UserController.php.html#227"><abbr title="App\Http\Controllers\UserController::updateMyProfile">updateMyProfile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/BusSearchRequest.php.html#14"><abbr title="App\Http\Requests\BusSearchRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/UpdateUserRequest.php.html#17"><abbr title="App\Http\Requests\UpdateUserRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/SendAdminBookingMail.php.html#20"><abbr title="App\Jobs\SendAdminBookingMail::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/SendAdminBookingMail.php.html#28"><abbr title="App\Jobs\SendAdminBookingMail::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/SendUserTicketMail.php.html#17"><abbr title="App\Jobs\SendUserTicketMail::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/SendUserTicketMail.php.html#22"><abbr title="App\Jobs\SendUserTicketMail::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/NotifyAdminListenerCancel.php.html#16"><abbr title="App\Listeners\NotifyAdminListenerCancel::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/NotifyAdminListenerCancel.php.html#24"><abbr title="App\Listeners\NotifyAdminListenerCancel::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/NotifyAdminsListener.php.html#14"><abbr title="App\Listeners\NotifyAdminsListener::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/NotifyAdminsListener.php.html#22"><abbr title="App\Listeners\NotifyAdminsListener::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/SendBusCancelledMail.php.html#14"><abbr title="App\Listeners\SendBusCancelledMail::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/SendBusCancelledMail.php.html#22"><abbr title="App\Listeners\SendBusCancelledMail::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/SendUserTicketListener.php.html#14"><abbr title="App\Listeners\SendUserTicketListener::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/SendUserTicketListener.php.html#22"><abbr title="App\Listeners\SendUserTicketListener::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/AdminBookingNotification.php.html#20"><abbr title="App\Mail\AdminBookingNotification::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/AdminBookingNotification.php.html#28"><abbr title="App\Mail\AdminBookingNotification::envelope">envelope</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/AdminBookingNotification.php.html#38"><abbr title="App\Mail\AdminBookingNotification::content">content</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/AdminBookingNotification.php.html#53"><abbr title="App\Mail\AdminBookingNotification::attachments">attachments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/AdminDeletedNotification.php.html#21"><abbr title="App\Mail\AdminDeletedNotification::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/AdminDeletedNotification.php.html#29"><abbr title="App\Mail\AdminDeletedNotification::envelope">envelope</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/AdminDeletedNotification.php.html#39"><abbr title="App\Mail\AdminDeletedNotification::content">content</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/AdminDeletedNotification.php.html#55"><abbr title="App\Mail\AdminDeletedNotification::attachments">attachments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/BusCancelledMail.php.html#24"><abbr title="App\Mail\BusCancelledMail::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/BusCancelledMail.php.html#33"><abbr title="App\Mail\BusCancelledMail::envelope">envelope</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/BusCancelledMail.php.html#43"><abbr title="App\Mail\BusCancelledMail::content">content</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/BusCancelledMail.php.html#55"><abbr title="App\Mail\BusCancelledMail::attachments">attachments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/ResetPasswordMail.php.html#22"><abbr title="App\Mail\ResetPasswordMail::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/ResetPasswordMail.php.html#31"><abbr title="App\Mail\ResetPasswordMail::envelope">envelope</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/ResetPasswordMail.php.html#41"><abbr title="App\Mail\ResetPasswordMail::content">content</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/ResetPasswordMail.php.html#56"><abbr title="App\Mail\ResetPasswordMail::attachments">attachments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/UserTicketMail.php.html#20"><abbr title="App\Mail\UserTicketMail::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/UserTicketMail.php.html#28"><abbr title="App\Mail\UserTicketMail::envelope">envelope</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/UserTicketMail.php.html#38"><abbr title="App\Mail\UserTicketMail::content">content</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mail/UserTicketMail.php.html#53"><abbr title="App\Mail\UserTicketMail::attachments">attachments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Seat.php.html#26"><abbr title="App\Models\Seat::bus">bus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/User.php.html#56"><abbr title="App\Models\User::sendPasswordResetNotification">sendPasswordResetNotification</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BusAvailabilityService.php.html#14"><abbr title="App\Services\BusAvailabilityService::enrich">enrich</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/SeatGeneratorService.php.html#12"><abbr title="App\Services\SeatGeneratorService::generateSeats">generateSeats</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/SeatGeneratorService.php.html#40"><abbr title="App\Services\SeatGeneratorService::generateAdditionalSeats">generateAdditionalSeats</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/SeatGeneratorService.php.html#76"><abbr title="App\Services\SeatGeneratorService::removeExtraSeats">removeExtraSeats</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#126"><abbr title="App\Http\Controllers\RoleController::destroy">destroy</abbr></a></td><td class="text-right">38%</td></tr>
+       <tr><td><a href="Http/Controllers/UserController.php.html#153"><abbr title="App\Http\Controllers\UserController::destroy">destroy</abbr></a></td><td class="text-right">38%</td></tr>
+       <tr><td><a href="Http/Controllers/BusController.php.html#70"><abbr title="App\Http\Controllers\BusController::store">store</abbr></a></td><td class="text-right">40%</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#93"><abbr title="App\Http\Controllers\RoleController::update">update</abbr></a></td><td class="text-right">41%</td></tr>
+       <tr><td><a href="Http/Controllers/BusController.php.html#147"><abbr title="App\Http\Controllers\BusController::destroy">destroy</abbr></a></td><td class="text-right">42%</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#40"><abbr title="App\Http\Controllers\RoleController::store">store</abbr></a></td><td class="text-right">43%</td></tr>
+       <tr><td><a href="Http/Controllers/BookingController.php.html#156"><abbr title="App\Http\Controllers\BookingController::cancel">cancel</abbr></a></td><td class="text-right">46%</td></tr>
+       <tr><td><a href="Http/Controllers/BusController.php.html#108"><abbr title="App\Http\Controllers\BusController::update">update</abbr></a></td><td class="text-right">47%</td></tr>
+       <tr><td><a href="Http/Controllers/UserController.php.html#53"><abbr title="App\Http\Controllers\UserController::store">store</abbr></a></td><td class="text-right">52%</td></tr>
+       <tr><td><a href="Http/Controllers/BookingController.php.html#103"><abbr title="App\Http\Controllers\BookingController::store">store</abbr></a></td><td class="text-right">62%</td></tr>
+       <tr><td><a href="Rules/PreventSeatChangeIfBooked.php.html#25"><abbr title="App\Rules\PreventSeatChangeIfBooked::validate">validate</abbr></a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="Rules/SeatCapacityRule.php.html#24"><abbr title="App\Rules\SeatCapacityRule::validate">validate</abbr></a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="Http/Controllers/BookingController.php.html#21"><abbr title="App\Http\Controllers\BookingController::index">index</abbr></a></td><td class="text-right">81%</td></tr>
+       <tr><td><a href="Http/Controllers/BookingController.php.html#68"><abbr title="App\Http\Controllers\BookingController::create">create</abbr></a></td><td class="text-right">88%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/ReportController.php.html#23"><abbr title="App\Http\Controllers\ReportController::filteredBookings">filteredBookings</abbr></a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Http/Controllers/UserController.php.html#104"><abbr title="App\Http\Controllers\UserController::update">update</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Services/SeatGeneratorService.php.html#40"><abbr title="App\Services\SeatGeneratorService::generateAdditionalSeats">generateAdditionalSeats</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Services/SeatGeneratorService.php.html#76"><abbr title="App\Services\SeatGeneratorService::removeExtraSeats">removeExtraSeats</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Listeners/SendBusCancelledMail.php.html#22"><abbr title="App\Listeners\SendBusCancelledMail::handle">handle</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Services/SeatGeneratorService.php.html#12"><abbr title="App\Services\SeatGeneratorService::generateSeats">generateSeats</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Controllers/BusController.php.html#108"><abbr title="App\Http\Controllers\BusController::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/UserController.php.html#227"><abbr title="App\Http\Controllers\UserController::updateMyProfile">updateMyProfile</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Jobs/SendAdminBookingMail.php.html#28"><abbr title="App\Jobs\SendAdminBookingMail::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Listeners/NotifyAdminListenerCancel.php.html#24"><abbr title="App\Listeners\NotifyAdminListenerCancel::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/BookingController.php.html#68"><abbr title="App\Http\Controllers\BookingController::create">create</abbr></a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="Http/Controllers/UserController.php.html#53"><abbr title="App\Http\Controllers\UserController::store">store</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="Http/Controllers/BookingController.php.html#103"><abbr title="App\Http\Controllers\BookingController::store">store</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="Rules/PreventSeatChangeIfBooked.php.html#25"><abbr title="App\Rules\PreventSeatChangeIfBooked::validate">validate</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="Http/Controllers/BookingController.php.html#21"><abbr title="App\Http\Controllers\BookingController::index">index</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#126"><abbr title="App\Http\Controllers\RoleController::destroy">destroy</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="Http/Controllers/UserController.php.html#153"><abbr title="App\Http\Controllers\UserController::destroy">destroy</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="Http/Controllers/BusController.php.html#70"><abbr title="App\Http\Controllers\BusController::store">store</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#93"><abbr title="App\Http\Controllers\RoleController::update">update</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="Http/Controllers/BusController.php.html#147"><abbr title="App\Http\Controllers\BusController::destroy">destroy</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#40"><abbr title="App\Http\Controllers\RoleController::store">store</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="Http/Controllers/BookingController.php.html#156"><abbr title="App\Http\Controllers\BookingController::cancel">cancel</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="Rules/SeatCapacityRule.php.html#24"><abbr title="App\Rules\SeatCapacityRule::validate">validate</abbr></a></td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 11.0.11</a> using <a href="https://www.php.net/" target="_top">PHP 8.4.13</a> and <a href="https://phpunit.de/">PHPUnit 11.5.46</a> at Sun Dec 21 7:57:41 UTC 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="_js/jquery.min.js?v=11.0.11" type="text/javascript"></script>
+  <script src="_js/d3.min.js?v=11.0.11" type="text/javascript"></script>
+  <script src="_js/nv.d3.min.js?v=11.0.11" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([19,0,0,2,1,0,2,0,1,3,1,15], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([56,0,0,0,2,6,1,1,0,4,2,35], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[100,1,"<a href=\"Events\/BookingCreated.php.html#8\">App\\Events\\BookingCreated<\/a>"],[25,2,"<a href=\"Events\/BusCancelled.php.html#13\">App\\Events\\BusCancelled<\/a>"],[0,1,"<a href=\"Http\/Controllers\/Auth\/ConfirmPasswordController.php.html#8\">App\\Http\\Controllers\\Auth\\ConfirmPasswordController<\/a>"],[100,0,"<a href=\"Http\/Controllers\/Auth\/ForgotPasswordController.php.html#8\">App\\Http\\Controllers\\Auth\\ForgotPasswordController<\/a>"],[100,1,"<a href=\"Http\/Controllers\/Auth\/LoginController.php.html#8\">App\\Http\\Controllers\\Auth\\LoginController<\/a>"],[96,4,"<a href=\"Http\/Controllers\/Auth\/RegisterController.php.html#13\">App\\Http\\Controllers\\Auth\\RegisterController<\/a>"],[0,1,"<a href=\"Http\/Controllers\/Auth\/ResetPasswordController.php.html#8\">App\\Http\\Controllers\\Auth\\ResetPasswordController<\/a>"],[73.80952380952381,16,"<a href=\"Http\/Controllers\/BookingController.php.html#16\">App\\Http\\Controllers\\BookingController<\/a>"],[38.88888888888889,12,"<a href=\"Http\/Controllers\/BusController.php.html#19\">App\\Http\\Controllers\\BusController<\/a>"],[100,0,"<a href=\"Http\/Controllers\/Controller.php.html#9\">App\\Http\\Controllers\\Controller<\/a>"],[0,1,"<a href=\"Http\/Controllers\/HomeController.php.html#8\">App\\Http\\Controllers\\HomeController<\/a>"],[100,1,"<a href=\"Http\/Controllers\/LocationController.php.html#8\">App\\Http\\Controllers\\LocationController<\/a>"],[0,9,"<a href=\"Http\/Controllers\/ReportController.php.html#10\">App\\Http\\Controllers\\ReportController<\/a>"],[50,11,"<a href=\"Http\/Controllers\/RoleController.php.html#13\">App\\Http\\Controllers\\RoleController<\/a>"],[25.53191489361702,20,"<a href=\"Http\/Controllers\/UserController.php.html#17\">App\\Http\\Controllers\\UserController<\/a>"],[0,1,"<a href=\"Http\/Requests\/BusSearchRequest.php.html#7\">App\\Http\\Requests\\BusSearchRequest<\/a>"],[100,1,"<a href=\"Http\/Requests\/StoreBookingRequest.php.html#7\">App\\Http\\Requests\\StoreBookingRequest<\/a>"],[100,1,"<a href=\"Http\/Requests\/StoreBusRequest.php.html#7\">App\\Http\\Requests\\StoreBusRequest<\/a>"],[100,1,"<a href=\"Http\/Requests\/StoreRoleRequest.php.html#7\">App\\Http\\Requests\\StoreRoleRequest<\/a>"],[100,1,"<a href=\"Http\/Requests\/StoreUserRequest.php.html#7\">App\\Http\\Requests\\StoreUserRequest<\/a>"],[100,1,"<a href=\"Http\/Requests\/UpdateBusRequest.php.html#9\">App\\Http\\Requests\\UpdateBusRequest<\/a>"],[100,1,"<a href=\"Http\/Requests\/UpdateRoleRequest.php.html#8\">App\\Http\\Requests\\UpdateRoleRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/UpdateUserRequest.php.html#10\">App\\Http\\Requests\\UpdateUserRequest<\/a>"],[0,3,"<a href=\"Jobs\/SendAdminBookingMail.php.html#11\">App\\Jobs\\SendAdminBookingMail<\/a>"],[0,2,"<a href=\"Jobs\/SendUserTicketMail.php.html#11\">App\\Jobs\\SendUserTicketMail<\/a>"],[0,3,"<a href=\"Listeners\/NotifyAdminListenerCancel.php.html#11\">App\\Listeners\\NotifyAdminListenerCancel<\/a>"],[0,2,"<a href=\"Listeners\/NotifyAdminsListener.php.html#9\">App\\Listeners\\NotifyAdminsListener<\/a>"],[0,4,"<a href=\"Listeners\/SendBusCancelledMail.php.html#9\">App\\Listeners\\SendBusCancelledMail<\/a>"],[0,2,"<a href=\"Listeners\/SendUserTicketListener.php.html#9\">App\\Listeners\\SendUserTicketListener<\/a>"],[0,4,"<a href=\"Mail\/AdminBookingNotification.php.html#12\">App\\Mail\\AdminBookingNotification<\/a>"],[0,4,"<a href=\"Mail\/AdminDeletedNotification.php.html#12\">App\\Mail\\AdminDeletedNotification<\/a>"],[0,4,"<a href=\"Mail\/BusCancelledMail.php.html#14\">App\\Mail\\BusCancelledMail<\/a>"],[0,4,"<a href=\"Mail\/ResetPasswordMail.php.html#12\">App\\Mail\\ResetPasswordMail<\/a>"],[0,4,"<a href=\"Mail\/UserTicketMail.php.html#12\">App\\Mail\\UserTicketMail<\/a>"],[100,3,"<a href=\"Models\/Booking.php.html#11\">App\\Models\\Booking<\/a>"],[100,2,"<a href=\"Models\/Bus.php.html#9\">App\\Models\\Bus<\/a>"],[100,0,"<a href=\"Models\/Location.php.html#8\">App\\Models\\Location<\/a>"],[50,2,"<a href=\"Models\/Seat.php.html#9\">App\\Models\\Seat<\/a>"],[80,3,"<a href=\"Models\/User.php.html#14\">App\\Models\\User<\/a>"],[100,2,"<a href=\"Providers\/AppServiceProvider.php.html#7\">App\\Providers\\AppServiceProvider<\/a>"],[83.33333333333334,4,"<a href=\"Rules\/PreventSeatChangeIfBooked.php.html#9\">App\\Rules\\PreventSeatChangeIfBooked<\/a>"],[83.33333333333334,3,"<a href=\"Rules\/SeatCapacityRule.php.html#9\">App\\Rules\\SeatCapacityRule<\/a>"],[0,1,"<a href=\"Services\/BusAvailabilityService.php.html#8\">App\\Services\\BusAvailabilityService<\/a>"],[0,11,"<a href=\"Services\/SeatGeneratorService.php.html#7\">App\\Services\\SeatGeneratorService<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[100,1,"<a href=\"Events\/BookingCreated.php.html#16\">App\\Events\\BookingCreated::__construct<\/a>"],[100,1,"<a href=\"Events\/BusCancelled.php.html#22\">App\\Events\\BusCancelled::__construct<\/a>"],[0,1,"<a href=\"Events\/BusCancelled.php.html#32\">App\\Events\\BusCancelled::broadcastOn<\/a>"],[0,1,"<a href=\"Http\/Controllers\/Auth\/ConfirmPasswordController.php.html#35\">App\\Http\\Controllers\\Auth\\ConfirmPasswordController::__construct<\/a>"],[100,1,"<a href=\"Http\/Controllers\/Auth\/LoginController.php.html#35\">App\\Http\\Controllers\\Auth\\LoginController::__construct<\/a>"],[100,1,"<a href=\"Http\/Controllers\/Auth\/RegisterController.php.html#40\">App\\Http\\Controllers\\Auth\\RegisterController::__construct<\/a>"],[100,1,"<a href=\"Http\/Controllers\/Auth\/RegisterController.php.html#51\">App\\Http\\Controllers\\Auth\\RegisterController::validator<\/a>"],[90,2,"<a href=\"Http\/Controllers\/Auth\/RegisterController.php.html#75\">App\\Http\\Controllers\\Auth\\RegisterController::create<\/a>"],[0,1,"<a href=\"Http\/Controllers\/Auth\/ResetPasswordController.php.html#33\">App\\Http\\Controllers\\Auth\\ResetPasswordController::rules<\/a>"],[81.81818181818183,3,"<a href=\"Http\/Controllers\/BookingController.php.html#21\">App\\Http\\Controllers\\BookingController::index<\/a>"],[91.66666666666666,3,"<a href=\"Http\/Controllers\/BookingController.php.html#44\">App\\Http\\Controllers\\BookingController::myBookings<\/a>"],[88.88888888888889,4,"<a href=\"Http\/Controllers\/BookingController.php.html#68\">App\\Http\\Controllers\\BookingController::create<\/a>"],[62.5,3,"<a href=\"Http\/Controllers\/BookingController.php.html#103\">App\\Http\\Controllers\\BookingController::store<\/a>"],[100,1,"<a href=\"Http\/Controllers\/BookingController.php.html#144\">App\\Http\\Controllers\\BookingController::show<\/a>"],[46.666666666666664,2,"<a href=\"Http\/Controllers\/BookingController.php.html#156\">App\\Http\\Controllers\\BookingController::cancel<\/a>"],[100,1,"<a href=\"Http\/Controllers\/BusController.php.html#24\">App\\Http\\Controllers\\BusController::index<\/a>"],[0,1,"<a href=\"Http\/Controllers\/BusController.php.html#33\">App\\Http\\Controllers\\BusController::search<\/a>"],[100,1,"<a href=\"Http\/Controllers\/BusController.php.html#61\">App\\Http\\Controllers\\BusController::create<\/a>"],[40,2,"<a href=\"Http\/Controllers\/BusController.php.html#70\">App\\Http\\Controllers\\BusController::store<\/a>"],[100,1,"<a href=\"Http\/Controllers\/BusController.php.html#99\">App\\Http\\Controllers\\BusController::edit<\/a>"],[47.61904761904761,4,"<a href=\"Http\/Controllers\/BusController.php.html#108\">App\\Http\\Controllers\\BusController::update<\/a>"],[42.857142857142854,2,"<a href=\"Http\/Controllers\/BusController.php.html#147\">App\\Http\\Controllers\\BusController::destroy<\/a>"],[0,1,"<a href=\"Http\/Controllers\/HomeController.php.html#13\">App\\Http\\Controllers\\HomeController::index<\/a>"],[100,1,"<a href=\"Http\/Controllers\/LocationController.php.html#13\">App\\Http\\Controllers\\LocationController::index<\/a>"],[0,1,"<a href=\"Http\/Controllers\/ReportController.php.html#12\">App\\Http\\Controllers\\ReportController::index<\/a>"],[0,7,"<a href=\"Http\/Controllers\/ReportController.php.html#23\">App\\Http\\Controllers\\ReportController::filteredBookings<\/a>"],[0,1,"<a href=\"Http\/Controllers\/ReportController.php.html#47\">App\\Http\\Controllers\\ReportController::exportPdf<\/a>"],[100,1,"<a href=\"Http\/Controllers\/RoleController.php.html#18\">App\\Http\\Controllers\\RoleController::index<\/a>"],[100,1,"<a href=\"Http\/Controllers\/RoleController.php.html#30\">App\\Http\\Controllers\\RoleController::create<\/a>"],[43.75,2,"<a href=\"Http\/Controllers\/RoleController.php.html#40\">App\\Http\\Controllers\\RoleController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/RoleController.php.html#72\">App\\Http\\Controllers\\RoleController::show<\/a>"],[100,1,"<a href=\"Http\/Controllers\/RoleController.php.html#82\">App\\Http\\Controllers\\RoleController::edit<\/a>"],[41.17647058823529,2,"<a href=\"Http\/Controllers\/RoleController.php.html#93\">App\\Http\\Controllers\\RoleController::update<\/a>"],[38.46153846153847,2,"<a href=\"Http\/Controllers\/RoleController.php.html#126\">App\\Http\\Controllers\\RoleController::destroy<\/a>"],[100,1,"<a href=\"Http\/Controllers\/RoleController.php.html#156\">App\\Http\\Controllers\\RoleController::normalizePermissionIds<\/a>"],[100,1,"<a href=\"Http\/Controllers\/UserController.php.html#22\">App\\Http\\Controllers\\UserController::index<\/a>"],[0,1,"<a href=\"Http\/Controllers\/UserController.php.html#31\">App\\Http\\Controllers\\UserController::show<\/a>"],[0,1,"<a href=\"Http\/Controllers\/UserController.php.html#43\">App\\Http\\Controllers\\UserController::create<\/a>"],[52.38095238095239,3,"<a href=\"Http\/Controllers\/UserController.php.html#53\">App\\Http\\Controllers\\UserController::store<\/a>"],[100,1,"<a href=\"Http\/Controllers\/UserController.php.html#93\">App\\Http\\Controllers\\UserController::edit<\/a>"],[0,5,"<a href=\"Http\/Controllers\/UserController.php.html#104\">App\\Http\\Controllers\\UserController::update<\/a>"],[38.46153846153847,2,"<a href=\"Http\/Controllers\/UserController.php.html#153\">App\\Http\\Controllers\\UserController::destroy<\/a>"],[0,1,"<a href=\"Http\/Controllers\/UserController.php.html#180\">App\\Http\\Controllers\\UserController::editRoles<\/a>"],[0,1,"<a href=\"Http\/Controllers\/UserController.php.html#191\">App\\Http\\Controllers\\UserController::updateRoles<\/a>"],[100,1,"<a href=\"Http\/Controllers\/UserController.php.html#207\">App\\Http\\Controllers\\UserController::myProfile<\/a>"],[0,1,"<a href=\"Http\/Controllers\/UserController.php.html#218\">App\\Http\\Controllers\\UserController::editMyProfile<\/a>"],[0,2,"<a href=\"Http\/Controllers\/UserController.php.html#227\">App\\Http\\Controllers\\UserController::updateMyProfile<\/a>"],[0,1,"<a href=\"Http\/Requests\/BusSearchRequest.php.html#14\">App\\Http\\Requests\\BusSearchRequest::rules<\/a>"],[100,1,"<a href=\"Http\/Requests\/StoreBookingRequest.php.html#14\">App\\Http\\Requests\\StoreBookingRequest::rules<\/a>"],[100,1,"<a href=\"Http\/Requests\/StoreBusRequest.php.html#14\">App\\Http\\Requests\\StoreBusRequest::rules<\/a>"],[100,1,"<a href=\"Http\/Requests\/StoreRoleRequest.php.html#14\">App\\Http\\Requests\\StoreRoleRequest::rules<\/a>"],[100,1,"<a href=\"Http\/Requests\/StoreUserRequest.php.html#14\">App\\Http\\Requests\\StoreUserRequest::rules<\/a>"],[100,1,"<a href=\"Http\/Requests\/UpdateBusRequest.php.html#16\">App\\Http\\Requests\\UpdateBusRequest::rules<\/a>"],[100,1,"<a href=\"Http\/Requests\/UpdateRoleRequest.php.html#15\">App\\Http\\Requests\\UpdateRoleRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/UpdateUserRequest.php.html#17\">App\\Http\\Requests\\UpdateUserRequest::rules<\/a>"],[0,1,"<a href=\"Jobs\/SendAdminBookingMail.php.html#20\">App\\Jobs\\SendAdminBookingMail::__construct<\/a>"],[0,2,"<a href=\"Jobs\/SendAdminBookingMail.php.html#28\">App\\Jobs\\SendAdminBookingMail::handle<\/a>"],[0,1,"<a href=\"Jobs\/SendUserTicketMail.php.html#17\">App\\Jobs\\SendUserTicketMail::__construct<\/a>"],[0,1,"<a href=\"Jobs\/SendUserTicketMail.php.html#22\">App\\Jobs\\SendUserTicketMail::handle<\/a>"],[0,1,"<a href=\"Listeners\/NotifyAdminListenerCancel.php.html#16\">App\\Listeners\\NotifyAdminListenerCancel::__construct<\/a>"],[0,2,"<a href=\"Listeners\/NotifyAdminListenerCancel.php.html#24\">App\\Listeners\\NotifyAdminListenerCancel::handle<\/a>"],[0,1,"<a href=\"Listeners\/NotifyAdminsListener.php.html#14\">App\\Listeners\\NotifyAdminsListener::__construct<\/a>"],[0,1,"<a href=\"Listeners\/NotifyAdminsListener.php.html#22\">App\\Listeners\\NotifyAdminsListener::handle<\/a>"],[0,1,"<a href=\"Listeners\/SendBusCancelledMail.php.html#14\">App\\Listeners\\SendBusCancelledMail::__construct<\/a>"],[0,3,"<a href=\"Listeners\/SendBusCancelledMail.php.html#22\">App\\Listeners\\SendBusCancelledMail::handle<\/a>"],[0,1,"<a href=\"Listeners\/SendUserTicketListener.php.html#14\">App\\Listeners\\SendUserTicketListener::__construct<\/a>"],[0,1,"<a href=\"Listeners\/SendUserTicketListener.php.html#22\">App\\Listeners\\SendUserTicketListener::handle<\/a>"],[0,1,"<a href=\"Mail\/AdminBookingNotification.php.html#20\">App\\Mail\\AdminBookingNotification::__construct<\/a>"],[0,1,"<a href=\"Mail\/AdminBookingNotification.php.html#28\">App\\Mail\\AdminBookingNotification::envelope<\/a>"],[0,1,"<a href=\"Mail\/AdminBookingNotification.php.html#38\">App\\Mail\\AdminBookingNotification::content<\/a>"],[0,1,"<a href=\"Mail\/AdminBookingNotification.php.html#53\">App\\Mail\\AdminBookingNotification::attachments<\/a>"],[0,1,"<a href=\"Mail\/AdminDeletedNotification.php.html#21\">App\\Mail\\AdminDeletedNotification::__construct<\/a>"],[0,1,"<a href=\"Mail\/AdminDeletedNotification.php.html#29\">App\\Mail\\AdminDeletedNotification::envelope<\/a>"],[0,1,"<a href=\"Mail\/AdminDeletedNotification.php.html#39\">App\\Mail\\AdminDeletedNotification::content<\/a>"],[0,1,"<a href=\"Mail\/AdminDeletedNotification.php.html#55\">App\\Mail\\AdminDeletedNotification::attachments<\/a>"],[0,1,"<a href=\"Mail\/BusCancelledMail.php.html#24\">App\\Mail\\BusCancelledMail::__construct<\/a>"],[0,1,"<a href=\"Mail\/BusCancelledMail.php.html#33\">App\\Mail\\BusCancelledMail::envelope<\/a>"],[0,1,"<a href=\"Mail\/BusCancelledMail.php.html#43\">App\\Mail\\BusCancelledMail::content<\/a>"],[0,1,"<a href=\"Mail\/BusCancelledMail.php.html#55\">App\\Mail\\BusCancelledMail::attachments<\/a>"],[0,1,"<a href=\"Mail\/ResetPasswordMail.php.html#22\">App\\Mail\\ResetPasswordMail::__construct<\/a>"],[0,1,"<a href=\"Mail\/ResetPasswordMail.php.html#31\">App\\Mail\\ResetPasswordMail::envelope<\/a>"],[0,1,"<a href=\"Mail\/ResetPasswordMail.php.html#41\">App\\Mail\\ResetPasswordMail::content<\/a>"],[0,1,"<a href=\"Mail\/ResetPasswordMail.php.html#56\">App\\Mail\\ResetPasswordMail::attachments<\/a>"],[0,1,"<a href=\"Mail\/UserTicketMail.php.html#20\">App\\Mail\\UserTicketMail::__construct<\/a>"],[0,1,"<a href=\"Mail\/UserTicketMail.php.html#28\">App\\Mail\\UserTicketMail::envelope<\/a>"],[0,1,"<a href=\"Mail\/UserTicketMail.php.html#38\">App\\Mail\\UserTicketMail::content<\/a>"],[0,1,"<a href=\"Mail\/UserTicketMail.php.html#53\">App\\Mail\\UserTicketMail::attachments<\/a>"],[100,1,"<a href=\"Models\/Booking.php.html#31\">App\\Models\\Booking::user<\/a>"],[100,1,"<a href=\"Models\/Booking.php.html#39\">App\\Models\\Booking::bus<\/a>"],[100,1,"<a href=\"Models\/Booking.php.html#47\">App\\Models\\Booking::seats<\/a>"],[100,1,"<a href=\"Models\/Bus.php.html#31\">App\\Models\\Bus::bookings<\/a>"],[100,1,"<a href=\"Models\/Bus.php.html#39\">App\\Models\\Bus::seats<\/a>"],[0,1,"<a href=\"Models\/Seat.php.html#26\">App\\Models\\Seat::bus<\/a>"],[100,1,"<a href=\"Models\/Seat.php.html#34\">App\\Models\\Seat::bookings<\/a>"],[100,1,"<a href=\"Models\/User.php.html#46\">App\\Models\\User::casts<\/a>"],[0,1,"<a href=\"Models\/User.php.html#56\">App\\Models\\User::sendPasswordResetNotification<\/a>"],[100,1,"<a href=\"Models\/User.php.html#64\">App\\Models\\User::bookings<\/a>"],[100,1,"<a href=\"Providers\/AppServiceProvider.php.html#12\">App\\Providers\\AppServiceProvider::register<\/a>"],[100,1,"<a href=\"Providers\/AppServiceProvider.php.html#20\">App\\Providers\\AppServiceProvider::boot<\/a>"],[100,1,"<a href=\"Rules\/PreventSeatChangeIfBooked.php.html#13\">App\\Rules\\PreventSeatChangeIfBooked::__construct<\/a>"],[80,3,"<a href=\"Rules\/PreventSeatChangeIfBooked.php.html#25\">App\\Rules\\PreventSeatChangeIfBooked::validate<\/a>"],[100,1,"<a href=\"Rules\/SeatCapacityRule.php.html#12\">App\\Rules\\SeatCapacityRule::__construct<\/a>"],[80,2,"<a href=\"Rules\/SeatCapacityRule.php.html#24\">App\\Rules\\SeatCapacityRule::validate<\/a>"],[0,1,"<a href=\"Services\/BusAvailabilityService.php.html#14\">App\\Services\\BusAvailabilityService::enrich<\/a>"],[0,3,"<a href=\"Services\/SeatGeneratorService.php.html#12\">App\\Services\\SeatGeneratorService::generateSeats<\/a>"],[0,4,"<a href=\"Services\/SeatGeneratorService.php.html#40\">App\\Services\\SeatGeneratorService::generateAdditionalSeats<\/a>"],[0,4,"<a href=\"Services\/SeatGeneratorService.php.html#76\">App\\Services\\SeatGeneratorService::removeExtraSeats<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

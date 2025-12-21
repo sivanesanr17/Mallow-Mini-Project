@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Booking extends Model
 {
-    use SoftDeletes;
+    use HasFactory,SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
@@ -40,9 +41,11 @@ class Booking extends Model
         return $this->belongsTo(Bus::class);
     }
 
+    /**
+     * The seats associated with this booking.
+     */
     public function seats(): BelongsToMany
     {
-        return $this->belongsToMany(Seat::class, 'booking_seat')
-            ->withPivot('passenger_name');
+        return $this->belongsToMany(Seat::class, 'booking_seat');
     }
 }

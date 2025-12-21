@@ -1,102 +1,133 @@
 @extends('layouts.app')
 
+@section('title', 'BlueBus | My Bookings')
+
 @section('content')
-<div class="container py-4">
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-12">
 
-    {{-- Page Title --}}
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold mb-0">My Bookings</h2>
-    </div>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="fw-bold mb-0">My Bookings</h2>
 
-    {{-- Success Message --}}
-    @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
+                    <!-- Filters -->
+                    <div class="d-flex gap-2">
+                        <a href="{{ route('bookings.my', ['status' => 'active']) }}"
+                            class="btn btn-sm {{ ($status ?? 'active') === 'active' ? 'btn-primary' : 'btn-outline-primary' }}">
+                            Active
+                        </a>
 
-    {{-- Table Card --}}
-    <div class="card shadow-sm border-0">
-        <div class="card-body p-0">
+                        <a href="{{ route('bookings.my', ['status' => 'canceled']) }}"
+                            class="btn btn-sm {{ ($status ?? '') === 'canceled' ? 'btn-danger' : 'btn-outline-danger' }}">
+                            Canceled
+                        </a>
 
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th>ID</th>
-                            <th>Bus</th>
-                            <th>Booking Date</th>
-                            <th>Seats</th>
-                            <th>Status</th>
-                            <th class="text-center">Action</th>
-                        </tr>
-                    </thead>
+                        <a href="{{ route('bookings.my', ['status' => 'all']) }}"
+                            class="btn btn-sm {{ ($status ?? '') === 'all' ? 'btn-dark' : 'btn-outline-dark' }}">
+                            All
+                        </a>
+                    </div>
+                </div>
 
-                    <tbody>
-                        @forelse($bookings as $booking)
-                            <tr>
-                                <td class="fw-semibold">{{ $booking->id }}</td>
+                <!-- Success Message -->
+                @if (session('success'))
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{ session('success') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                @endif
 
-                                <td>
-                                    {{ $booking->bus->name ?? 'Bus ' . $booking->bus->id }}
-                                </td>
+                <!-- Bookings Table -->
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Bus</th>
+                                        <th>Date</th>
+                                        <th>Seats</th>
+                                        <th>Payment</th>
+                                        <th>Status</th>
+                                        <th class="text-center">Action</th>
+                                    </tr>
+                                </thead>
 
-                                <td>
-                                    {{ \Carbon\Carbon::parse($booking->date_of_booking)->format('d M Y') }}
-                                </td>
+                                <tbody>
+                                    @forelse($bookings as $booking)
+                                        <tr>
+                                            <td>{{ $booking->id }}</td>
+                                            <td>{{ $booking->bus->bus_name ?? 'Bus ' . $booking->bus->id }}</td>
+                                            <td>{{ \Carbon\Carbon::parse($booking->date_of_booking)->format('d M Y') }}</td>
 
-                                <td>
-                                    @foreach($booking->seats as $seat)
-                                        <span class="badge bg-secondary me-1">
-                                            {{ $seat->seat_number }}
-                                        </span>
-                                    @endforeach
-                                </td>
+                                            <td>
+                                                @foreach ($booking->seats as $seat)
+                                                    <span
+                                                        class="badge bg-secondary me-1 mb-1">{{ $seat->seat_number }}</span>
+                                                @endforeach
+                                            </td>
 
-                                <td>
-                                    @if($booking->payment_status === 'paid')
-                                        <span class="badge bg-success">Paid</span>
-                                    @elseif($booking->payment_status === 'pending')
-                                        <span class="badge bg-warning text-dark">Pending</span>
-                                    @else
-                                        <span class="badge bg-danger">Cancelled</span>
-                                    @endif
-                                </td>
+                                            <td>
+                                                <span
+                                                    class="badge {{ $booking->payment_status === 'paid' ? 'bg-success' : 'bg-warning text-dark' }}">
+                                                    {{ ucfirst($booking->payment_status) }}
+                                                </span>
+                                            </td>
 
-                                <td class="text-center">
-                                    <a href="{{ route('bookings.show', $booking->id) }}"
-                                       class="btn btn-sm btn-outline-primary me-1">
-                                        View
-                                    </a>
+                                            <td>
+                                                @if ($booking->trashed())
+                                                    <span class="badge bg-danger">Canceled</span>
+                                                @else
+                                                    <span class="badge bg-success">Active</span>
+                                                @endif
+                                            </td>
 
-                                    <form action="{{ route('bookings.cancel', $booking->id) }}"
-                                          method="POST"
-                                          class="d-inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit"
-                                                class="btn btn-sm btn-outline-danger"
-                                                onclick="return confirm('Are you sure you want to cancel this booking?')">
-                                            Cancel
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6" class="text-center text-muted py-4">
-                                    No Bookings Found
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
+                                            <td class="text-center">
+                                                <div class="btn-group">
 
-                </table>
+                                                    <!-- View -->
+                                                    <a href="{{ route('bookings.show', $booking->id) }}"
+                                                        class="btn btn-sm btn-outline-primary">
+                                                        <i class="bi bi-eye"></i>
+                                                    </a>
+
+                                                    <!-- Cancel (if active & date not passed) -->
+                                                    @if (
+                                                        !$booking->trashed() &&
+                                                            \Carbon\Carbon::parse($booking->date_of_booking)->startOfDay()->gte(now()->startOfDay()))
+                                                        <form action="{{ route('bookings.cancel', $booking->id) }}"
+                                                            method="POST" class="d-inline"
+                                                            onsubmit="return confirm('Are you sure you want to cancel Booking #{{ $booking->id }}?');">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                                <i class="bi bi-x-circle"></i>
+                                                            </button>
+                                                        </form>
+                                                    @endif
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="7" class="text-center text-muted py-4">No bookings found</td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Pagination --}}
+                <div class="px-2 mt-2">
+                    {{ $bookings->links('pagination::bootstrap-5') }}
+                </div>
+
             </div>
-
         </div>
     </div>
-
-</div>
 @endsection

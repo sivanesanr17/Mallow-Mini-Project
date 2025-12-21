@@ -15,9 +15,9 @@ class StoreBusRequest extends FormRequest
     {
         return [
             'bus_name' => 'required|string|max:100',
-            'bus_type' => 'required|string|max:255',
+            'bus_type' => 'required|string|in:AC,Non-AC',
             'origin' => 'required|string|max:255',
-            'destination' => 'required|string|max:255',
+            'destination' => 'required|string|max:255|different:origin',
             'departure_time' => 'required|date_format:H:i',
             'arrival_time' => 'required|date_format:H:i|after:departure_time',
             'price_per_seat' => 'required|numeric|min:0',

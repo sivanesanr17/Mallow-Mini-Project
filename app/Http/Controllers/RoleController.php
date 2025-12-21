@@ -8,13 +8,14 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
-
+use Illuminate\View\View;
+use Illuminate\Http\RedirectResponse;
 class RoleController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display a list of the roles.
      */
-    public function index()
+    public function index(): View
     {
         $roles = Role::select('id', 'name')
             ->with(['permissions:id,name'])
@@ -24,9 +25,9 @@ class RoleController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Show the form for creating a new roles.
      */
-    public function create()
+    public function create(): View
     {
         $permissions = Permission::select('id', 'name')->get();
 
@@ -34,9 +35,9 @@ class RoleController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store a newly created role.
      */
-    public function store(StoreRoleRequest $request)
+    public function store(StoreRoleRequest $request): RedirectResponse
     {
         try {
             DB::beginTransaction();
@@ -53,6 +54,7 @@ class RoleController extends Controller
                 ->with('success', 'Role created successfully.');
         } catch (\Exception $e) {
             DB::rollBack();
+
             Log::error('Error creating role: '.$e->getMessage(), [
                 'exception' => $e,
                 'request_data' => $request->validated(),
@@ -65,9 +67,9 @@ class RoleController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Display the specific role.
      */
-    public function show(Role $role)
+    public function show(Role $role): View
     {
         $role->load('permissions:id,name');
 
@@ -75,9 +77,9 @@ class RoleController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show the form for editing the specific role.
      */
-    public function edit(Role $role)
+    public function edit(Role $role): View
     {
         $permissions = Permission::select('id', 'name')->get();
         $role->load('permissions:id,name');
@@ -86,9 +88,9 @@ class RoleController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update the specific role.
      */
-    public function update(UpdateRoleRequest $request, Role $role)
+    public function update(UpdateRoleRequest $request, Role $role): RedirectResponse
     {
         try {
             DB::beginTransaction();
@@ -105,6 +107,7 @@ class RoleController extends Controller
                 ->with('success', 'Role updated successfully.');
         } catch (\Exception $e) {
             DB::rollBack();
+            
             Log::error('Error updating role: '.$e->getMessage(), [
                 'exception' => $e,
                 'role_id' => $role->id,
@@ -118,9 +121,9 @@ class RoleController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Remove the specific role.
      */
-    public function destroy(Role $role)
+    public function destroy(Role $role): RedirectResponse
     {
         try {
             DB::beginTransaction();
@@ -133,6 +136,7 @@ class RoleController extends Controller
                 ->with('success', 'Role deleted successfully.');
         } catch (\Exception $e) {
             DB::rollBack();
+
             Log::error('Error deleting role: '.$e->getMessage(), [
                 'exception' => $e,
                 'role_id' => $role->id,

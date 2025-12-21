@@ -1,102 +1,118 @@
 @extends('layouts.app')
 
-@section('title', 'Edit Profile')
+@section('title', 'BlueBus | Edit Profile')
 
 @section('content')
-<section class="section__container profile__container">
+    <div class="container py-4">
 
-    <div class="profile__card">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
 
-        {{-- Header --}}
-        <div class="profile__header">
-            <h2>Edit Profile</h2>
-            <p class="profile__email">Update your personal information</p>
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-4">
+
+                        {{-- Header --}}
+                        <div class="mb-4">
+                            <h3 class="fw-bold mb-1">Edit Profile</h3>
+                            <p class="text-muted mb-0">Update your personal information</p>
+                        </div>
+
+                        <form method="POST" action="{{ route('profile.update') }}">
+                            @csrf
+                            @method('PUT')
+
+                            <div class="row g-3">
+
+                                {{-- First Name --}}
+                                <div class="col-md-6">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" name="first_name"
+                                        value="{{ old('first_name', $user->first_name) }}"
+                                        class="form-control @error('first_name') is-invalid @enderror" required>
+                                    @error('first_name')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                {{-- Last Name --}}
+                                <div class="col-md-6">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" name="last_name" value="{{ old('last_name', $user->last_name) }}"
+                                        class="form-control @error('last_name') is-invalid @enderror" required>
+                                    @error('last_name')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                {{-- Email --}}
+                                <div class="col-12">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" name="email" value="{{ old('email', $user->email) }}"
+                                        class="form-control @error('email') is-invalid @enderror" required>
+                                    @error('email')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                {{-- Contact Number --}}
+                                <div class="col-md-6">
+                                    <label class="form-label">Contact Number</label>
+                                    <input type="text" name="contact_number"
+                                        value="{{ old('contact_number', $user->contact_number) }}"
+                                        class="form-control @error('contact_number') is-invalid @enderror">
+                                    @error('contact_number')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                {{-- Empty column for balance --}}
+                                <div class="col-md-6"></div>
+
+                                {{-- Password --}}
+                                <div class="col-md-6">
+                                    <label class="form-label">New Password</label>
+                                    <input type="password" name="password"
+                                        class="form-control @error('password') is-invalid @enderror">
+                                    <small class="text-muted d-block mt-2">
+                                        Leave blank to keep current password.
+                                    </small>
+                                    <ul class="text-muted small mt-1 mb-0">
+                                        <li>At least 8 characters long</li>
+                                        <li>Include at least one uppercase letter</li>
+                                        <li>Include at least one lowercase letter</li>
+                                        <li>Include at least one number</li>
+                                        <li>Include at least one special symbol</li>
+                                    </ul>
+                                    @error('password')
+                                        <div class="invalid-feedback d-block">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                {{-- Confirm Password --}}
+                                <div class="col-md-6">
+                                    <label class="form-label">Confirm Password</label>
+                                    <input type="password" name="password_confirmation" class="form-control">
+                                </div>
+
+                            </div>
+
+                            {{-- Actions --}}
+                            <div class="d-flex justify-content-end gap-2 mt-4">
+                                <a href="{{ route('profile.show') }}" class="btn btn-outline-secondary">
+                                    Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    Save Changes
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
         </div>
 
-        <form method="POST" action="{{ route('profile.update') }}">
-            @csrf
-            @method('PUT')
-
-            {{-- First Name --}}
-            <div class="form__group">
-                <label>First Name</label>
-                <input type="text"
-                       name="first_name"
-                       value="{{ old('first_name', $user->first_name) }}"
-                       required>
-                @error('first_name')
-                    <span class="form__error">{{ $message }}</span>
-                @enderror
-            </div>
-
-            {{-- Last Name --}}
-            <div class="form__group">
-                <label>Last Name</label>
-                <input type="text"
-                       name="last_name"
-                       value="{{ old('last_name', $user->last_name) }}"
-                       required>
-                @error('last_name')
-                    <span class="form__error">{{ $message }}</span>
-                @enderror
-            </div>
-
-            {{-- Email --}}
-            <div class="form__group">
-                <label>Email</label>
-                <input type="email"
-                       name="email"
-                       value="{{ old('email', $user->email) }}"
-                       required>
-                @error('email')
-                    <span class="form__error">{{ $message }}</span>
-                @enderror
-            </div>
-
-            {{-- Contact Number --}}
-            <div class="form__group">
-                <label>Contact Number</label>
-                <input type="text"
-                       name="contact_number"
-                       value="{{ old('contact_number', $user->contact_number) }}">
-                @error('contact_number')
-                    <span class="form__error">{{ $message }}</span>
-                @enderror
-            </div>
-
-            <hr class="form__divider">
-
-            {{-- Password --}}
-            <h4 class="form__subtitle">
-                Change Password <span>(optional)</span>
-            </h4>
-
-            <div class="form__group">
-                <label>New Password</label>
-                <input type="password" name="password">
-                @error('password')
-                    <span class="form__error">{{ $message }}</span>
-                @enderror
-            </div>
-
-            <div class="form__group">
-                <label>Confirm Password</label>
-                <input type="password" name="password_confirmation">
-            </div>
-
-            {{-- Actions --}}
-            <div class="profile__actions">
-                <a href="{{ route('profile.show') }}" class="btn btn-outline">
-                    Cancel
-                </a>
-
-                <button type="submit" class="btn">
-                    Save Changes
-                </button>
-            </div>
-
-        </form>
     </div>
-
-</section>
 @endsection

@@ -2,14 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Bus;
 use App\Http\Requests\StoreBusRequest;
 use App\Http\Requests\UpdateBusRequest;
+use App\Http\Requests\BusSearchRequest;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use App\Services\SeatGeneratorService;
 use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+use App\Models\Location;
+use App\Services\BusAvailabilityService;
+use Illuminate\Support\Facades\Log;
+use App\Events\BusCancelled;
 
 class BusController extends Controller
 {
@@ -18,36 +23,36 @@ class BusController extends Controller
      */
     public function index(): View
     {
-        $buses = Bus::paginate(10);
+        $buses = Bus::latest()->paginate(10);
         return view('buses.index', compact('buses'));
     }
 
     /**
      * Search buses by origin, destination, and calculate remaining seats.
      */
-    public function search(Request $request): View
+    public function search(BusSearchRequest $request, BusAvailabilityService $availabilityService): View
     {
-        $travelDate = $request->date;
+
+        $travelDate = Carbon::parse($request->date);
+        $now = Carbon::now('Asia/Kolkata');
+
+        $locations = Location::orderBy('name')->pluck('name');
 
         $buses = Bus::where('origin', $request->origin)
             ->where('destination', $request->destination)
+            ->withCount([
+                'bookings as booked_seats_count' => function ($q) use ($travelDate) {
+                    $q->whereDate('date_of_booking', $travelDate);
+                }
+            ])
             ->paginate(10)
             ->appends($request->only(['origin', 'destination', 'date']));
 
-        $buses->getCollection()->transform(function ($bus) use ($travelDate) {
-            $bus->remaining_seats = $bus->remainingSeats($travelDate);
-            return $bus;
+        $buses->getCollection()->each(function ($bus) use ($availabilityService, $travelDate, $now) {
+            $availabilityService->enrich($bus, $travelDate, $now);
         });
 
-        return view('buses.search', compact('buses', 'travelDate'));
-    }
-
-    /**
-     * Show the info of a single bus.
-     */
-    public function show(Bus $bus): View
-    {
-        return view('buses.show', compact('bus'));
+        return view('buses.search', compact('buses', 'travelDate', 'locations'));
     }
 
     /**
@@ -55,7 +60,8 @@ class BusController extends Controller
      */
     public function create(): View
     {
-        return view('buses.create');
+        $locations = Location::orderBy('name')->pluck('name');
+        return view('buses.create', compact('locations'));
     }
 
     /**
@@ -75,9 +81,15 @@ class BusController extends Controller
                 ->with('success', 'Bus created successfully with seats.');
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->withErrors([
-                'error' => 'Failed to store bus. Please try again.'
+
+            Log::error('Error creating bus: ' . $e->getMessage(), [
+                'exception' => $e,
+                'request_data' => $request->validated(),
             ]);
+
+            return redirect()->back()
+                ->withInput()
+                ->with('error', 'Failed to create bus. Please try again.');
         }
     }
 
@@ -86,7 +98,8 @@ class BusController extends Controller
      */
     public function edit(Bus $bus): View
     {
-        return view('buses.edit', compact('bus'));
+        $locations = Location::orderBy('name')->pluck('name');
+        return view('buses.edit', compact('bus', 'locations'));
     }
 
     /**
@@ -103,7 +116,7 @@ class BusController extends Controller
             $bus->update($request->validated());
 
             if ($newSeats > $oldSeats) {
-                $seatService->generateAdditionalSeats($bus, $oldSeats, $newSeats);
+                $seatService->generateAdditionalSeats($bus, $newSeats);
             }
 
             if ($newSeats < $oldSeats) {
@@ -115,9 +128,16 @@ class BusController extends Controller
                 ->with('success', 'Bus updated successfully.');
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->withErrors([
-                'error' => 'Failed to update bus. Please try again.'
+
+            Log::error('Error updating bus: ' . $e->getMessage(), [
+                'exception' => $e,
+                'bus_id' => $bus->id,
+                'request_data' => $request->validated(),
             ]);
+
+            return redirect()->back()
+                ->withInput()
+                ->with('error', 'Failed to update bus. Please try again.');
         }
     }
 
@@ -131,6 +151,8 @@ class BusController extends Controller
 
             $bus->delete();
 
+            BusCancelled::dispatch($bus);
+
             DB::commit();
 
             return redirect()->route('buses.index')
@@ -138,9 +160,13 @@ class BusController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
 
-            return back()->withErrors([
-                'error' => 'Failed to delete bus. Please try again.'
+            Log::error('Error deleting bus: ' . $e->getMessage(), [
+                'exception' => $e,
+                'bus_id' => $bus->id,
             ]);
+
+            return redirect()->back()
+                ->with('error', 'Failed to delete bus. Please try again.');
         }
     }
 }

@@ -2,123 +2,165 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\BookingCreated;
+use App\Http\Requests\StoreBookingRequest;
 use App\Models\Booking;
 use App\Models\Bus;
-use App\Models\Seat;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use App\Services\SeatAvailabilityService;
 
 class BookingController extends Controller
 {
-    public function index(): View
+    /**
+     * Display all bookings.
+     */
+    public function index(Request $request): View
     {
-        $bookings = Booking::with([
-            'user',
-            'bus',
-            'seats'
-        ])->latest()->get();
+        $status = $request->query('status', 'active');
 
-        return view('bookings.index', compact('bookings'));
-    }
+        $query = Booking::with(['user', 'bus', 'seats'])
+            ->latest();
 
-    public function myBookings(): View
-    {
-        $bookings = Booking::with([
-            'bus',
-            'seats'
-        ])
-            ->where('user_id', Auth::id())
-            ->latest()
-            ->get();
-
-        return view('bookings.my-bookings', compact('bookings'));
-    }
-
-    public function create($busId): View
-    {
-        $bus = Bus::with('seats')->findOrFail($busId);
-
-        $date = request()->query('date'); // GET parameter
-
-        if ($date) {
-            // Get seats already booked on that date
-            $bookedSeatIds = Booking::where('bus_id', $busId)
-                ->where('date_of_booking', $date)
-                ->with('seats')
-                ->get()
-                ->pluck('seats.*.id')
-                ->flatten()
-                ->toArray();
-
-            $availableSeats = $bus->seats()
-                ->whereNotIn('id', $bookedSeatIds)
-                ->get();
-        } else {
-            $availableSeats = collect(); // empty if date not selected
+        if ($status === 'canceled') {
+            $query->onlyTrashed();
+        } elseif ($status === 'all') {
+            $query->withTrashed();
         }
 
-        return view('bookings.create', compact('bus', 'availableSeats', 'date'));
+        $bookings = $query
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('bookings.index', compact('bookings', 'status'));
     }
 
-
-    public function store(Request $request)
+    /**
+     * Display bookings of the logged-in user.
+     */
+    public function myBookings(Request $request): View
     {
-        $request->validate([
-            'bus_id' => 'required|exists:buses,id',
-            'date_of_booking' => 'required|date',
-            'seats' => 'required|array',
-            'seats.*.seat_id' => 'required|exists:seats,id',
-            'seats.*.passenger_name' => 'required|string',
-        ]);
+        $status = $request->query('status', 'active');
 
-        $booking = Booking::create([
-            'user_id' => Auth::id(),
-            'bus_id' => $request->bus_id,
-            'date_of_booking' => $request->date_of_booking,
-            'number_of_passengers' => count($request->seats),
-            'payment_status' => 'paid',
-        ]);
+        $query = Booking::with(['bus', 'seats'])
+            ->where('user_id', Auth::id())
+            ->latest();
 
-        foreach ($request->seats as $seatData) {
-            $booking->seats()->attach($seatData['seat_id'], [
-                'passenger_name' => $seatData['passenger_name'],
+        if ($status === 'canceled') {
+            $query->onlyTrashed();
+        } elseif ($status === 'all') {
+            $query->withTrashed();
+        }
+
+        $bookings = $query
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('bookings.my-bookings', compact('bookings', 'status'));
+    }
+
+    /**
+     * Show seat selection page for a bus.
+     */
+    public function create(Bus $bus, SeatAvailabilityService $seatAvailabilityService): View {
+
+        $date = request('date');
+
+        $bus = $seatAvailabilityService->markBookedSeats($bus, $date);
+
+        $seatChunks = $bus->seats->chunk(5);
+
+        return view('bookings.create', [
+            'bus' => $bus,
+            'seatChunks' => $seatChunks,
+            'date' => $date,
+        ]);
+    }
+
+    /**
+     * Store a new booking.
+     */
+    public function store(StoreBookingRequest $request): RedirectResponse
+    {
+        try {
+            DB::beginTransaction();
+
+            $booking = Booking::create([
+                'user_id' => Auth::id(),
+                'bus_id' => $request->bus_id,
+                'date_of_booking' => $request->date_of_booking,
+                'number_of_passengers' => count($request->seats),
+                'payment_status' => 'paid',
             ]);
 
-            Seat::where('id', $seatData['seat_id'])
-                ->update(['status' => 'booked']);
-        }
+            foreach ($request->seats as $seatId) {
+                $booking->seats()->attach($seatId);
+            }
 
-        return redirect()->route('bookings.show', $booking->id);
+            DB::commit();
+
+            BookingCreated::dispatch($booking);
+
+            return redirect()
+                ->route('bookings.show', $booking->id)
+                ->with('success', 'Booking confirmed successfully.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            Log::error('Error booking bus: ' . $e->getMessage(), [
+                'exception' => $e,
+                'request_data' => $request->validated(),
+            ]);
+
+            return redirect()->back()
+                ->withInput()
+                ->with('error', 'Failed to book bus. Please try again.');
+        }
     }
-    public function show($bookingId)
+
+    /**
+     * Display details of a single booking.
+     */
+    public function show($id): View
     {
-        $booking = Booking::with([
-            'user',
-            'bus',
-            'seats'
-        ])->findOrFail($bookingId);
+        $booking = Booking::withTrashed()
+            ->with(['user', 'bus', 'seats'])
+            ->findOrFail($id);
 
         return view('bookings.show', compact('booking'));
     }
-    public function cancel($bookingId)
-    {
-        $booking = Booking::with('seats')->findOrFail($bookingId);
 
-        foreach ($booking->seats as $seat) {
-            $seat->update(['status' => 'available']);
+    /**
+     * Cancel an existing booking.
+     */
+    public function cancel(int $bookingId): RedirectResponse
+    {
+        try {
+            DB::beginTransaction();
+
+            $booking = Booking::with('seats')->findOrFail($bookingId);
+
+            $booking->delete();
+
+            DB::commit();
+
+            return redirect()
+                ->back()
+                ->with('success', 'Booking cancelled successfully.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            Log::error('Failed to cancel booking: ' . $e->getMessage(), [
+                'exception' => $e,
+                'booking_id' => $bookingId,
+            ]);
+
+            return redirect()->back()
+                ->with('error', 'Booking could not be cancelled. Please try again.');
         }
-
-        $booking->delete();
-
-        return redirect()->route('bookings.my')->with('success', 'Booking cancelled successfully.');
-    }
-    public function adminBookingsByBus($busId)
-    {
-        $bus = Bus::with(['bookings.user', 'bookings.seats'])->findOrFail($busId);
-
-        $bookings = $bus->bookings()->latest()->get();
-
-        return view('bookings.index', compact('bus', 'bookings'));
     }
 }

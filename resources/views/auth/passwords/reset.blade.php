@@ -12,7 +12,7 @@
 
                     {{-- Title --}}
                     <div class="text-center mb-4">
-                        <h3 class="fw-bold">{{ __('Reset Password') }}</h3>
+                        <h3 class="fw-bold">Reset Password</h3>
                         <p class="text-muted mb-0">
                             Enter your new password to continue your journey
                         </p>
@@ -32,9 +32,7 @@
 
                         {{-- Email --}}
                         <div class="mb-3">
-                            <label for="email" class="form-label">
-                                {{ __('Email Address') }}
-                            </label>
+                            <label for="email" class="form-label">Email</label>
                             <input
                                 id="email"
                                 type="email"
@@ -51,9 +49,7 @@
 
                         {{-- Password --}}
                         <div class="mb-3">
-                            <label for="password" class="form-label">
-                                {{ __('Password') }}
-                            </label>
+                            <label for="password" class="form-label">Password</label>
                             <input
                                 id="password"
                                 type="password"
@@ -68,9 +64,7 @@
 
                         {{-- Confirm Password --}}
                         <div class="mb-4">
-                            <label for="password_confirmation" class="form-label">
-                                {{ __('Confirm Password') }}
-                            </label>
+                            <label for="password_confirmation" class="form-label">Confirm Password</label>
                             <input
                                 id="password_confirmation"
                                 type="password"
@@ -82,8 +76,8 @@
 
                         {{-- Submit --}}
                         <div class="d-grid">
-                            <button type="submit" class="btn btn-primary btn-lg">
-                                {{ __('Reset Password') }}
+                            <button type="submit" class="btn btn-primary">
+                                Reset Password
                             </button>
                         </div>
                     </form>

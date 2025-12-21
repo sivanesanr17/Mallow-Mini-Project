@@ -11,46 +11,17 @@ use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Role;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-
 
 class UserController extends Controller
 {
     /**
-     * Display a listing of users.
+     * Display a list of users.
      */
-    public function index(Request $request): View|JsonResponse
+    public function index(Request $request): View
     {
-        $query = User::with('roles:id,name')->latest();
-
-        if ($request->filled('search')) {
-            $keyword = $request->search;
-
-            $query->where(function ($q) use ($keyword) {
-                $q->where('first_name', 'like', "%{$keyword}%")
-                    ->orWhere('last_name', 'like', "%{$keyword}%")
-                    ->orWhere('email', 'like', "%{$keyword}%");
-            });
-        }
-
-        if ($request->expectsJson()) {
-            return response()->json([
-                'users' => $query->get()->map(function ($user) {
-                    return [
-                        'id' => $user->id,
-                        'first_name' => $user->first_name,
-                        'last_name' => $user->last_name,
-                        'email' => $user->email,
-                        'roles' => $user->roles->map(fn($r) => ['name' => $r->name]),
-                        'created_at' => $user->created_at->format('Y-m-d H:i'),
-                    ];
-                })
-            ]);
-        }
-
-        $users = $query->paginate(10);
+        $users = User::with('roles:id,name')->latest()->paginate(10);
         return view('users.index', compact('users'));
     }
 
@@ -115,7 +86,6 @@ class UserController extends Controller
                 ->with('error', 'Failed to create user. Please try again.');
         }
     }
-
 
     /**
      * Show the user edit form.

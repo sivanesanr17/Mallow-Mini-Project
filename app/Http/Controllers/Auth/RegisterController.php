@@ -8,6 +8,7 @@ use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
+use Spatie\Permission\Models\Role;
 
 class RegisterController extends Controller
 {
@@ -80,8 +81,10 @@ class RegisterController extends Controller
             'contact_number' => $data['contact_number'],
             'password' => Hash::make($data['password']),
         ]);
-        
-        $user->assignRole('user');
+
+        if (Role::where('name', 'user')->exists()) {
+            $user->assignRole('user');
+        }
 
         return $user;
     }
