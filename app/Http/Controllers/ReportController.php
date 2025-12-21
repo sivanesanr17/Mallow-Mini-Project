@@ -9,6 +9,13 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class ReportController extends Controller
 {
+    protected $reportService;
+
+    public function __construct(BookingReportService $reportService)
+    {
+        $this->reportService = $reportService;
+    }
+
     /**
      * Display filtered booking reports with pagination.
      */
@@ -16,7 +23,8 @@ class ReportController extends Controller
     {
         $buses = Bus::all();
 
-        $bookings = $this->filteredBookings($request)
+        // Use the service instead of undefined method
+        $bookings = $this->reportService->filter($request)
             ->latest()
             ->paginate(15);
 
@@ -26,9 +34,9 @@ class ReportController extends Controller
     /**
      * Export filtered booking report as a PDF file.
      */
-    public function exportPdf(Request $request, BookingReportService $service)
+    public function exportPdf(Request $request)
     {
-        $bookings = $service->filter($request)->get();
+        $bookings = $this->reportService->filter($request)->get();
 
         $pdf = Pdf::loadView('reports.pdf', compact('bookings'));
 

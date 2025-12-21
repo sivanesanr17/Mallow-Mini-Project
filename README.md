@@ -1,58 +1,158 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Bus Booking System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based Bus Booking System that allows users to search buses, book tickets, manage bookings, and receive ticket confirmations via email.  
+The system includes both **User** and **Admin** panels for complete management.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Requirements
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- XAMPP (PHP >= 8.2, MySQL)
+- Composer
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 1. Extract the project zip file
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Extract the zip file to your XAMPP `htdocs` directory:
+  - **Windows**: `C:\xampp\htdocs\`
+  - **macOS/Linux**: `/Applications/XAMPP/htdocs/` (or your XAMPP installation path)
 
-## Laravel Sponsors
+- **Rename the extracted folder** (if needed) to your preferred project name (e.g., `bus-booking-system`)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- **Open a terminal/command prompt** and navigate to the project directory:
+   ```bash
+   cd C:\xampp\htdocs\bus-booking-system
+   ```
+   Or on macOS/Linux:
+   ```bash
+   cd /Applications/XAMPP/htdocs/bus-booking-system
 
-### Premium Partners
+### 2. Install PHP dependencies
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+composer install
+```
 
-## Contributing
+### 3. Start XAMPP services
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- **Open XAMPP Control Panel**
+- **Start Apache** (click the "Start" button)
+- **Start MySQL** (click the "Start" button)
 
-## Code of Conduct
+### 4. Environment setup
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Copy the `.env.example` file to `.env`:
 
-## Security Vulnerabilities
+```bash
+cp .env.example .env
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Update the `.env` file with your MySQL database credentials. For XAMPP, use these default settings:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=bus-booking-system
+DB_USERNAME=root
+DB_PASSWORD=
+```
+> **Note**: XAMPP's default MySQL username is `root` with no password. If you've set a password, update `DB_PASSWORD` accordingly.
+
+```env
+MAIL_MAILER=log
+MAIL_SCHEME=null
+MAIL_HOST=127.0.0.1
+MAIL_PORT=2525
+MAIL_USERNAME=null
+MAIL_PASSWORD=null
+MAIL_FROM_ADDRESS="hello@example.com"
+MAIL_FROM_NAME="${APP_NAME}"
+```
+Update the following values in your .env file with valid SMTP credentials to enable the full email flow (booking confirmations, cancellations, notifications, etc.)
+### 5. Generate application key
+
+```bash
+php artisan key:generate
+```
+
+### 6. Database setup
+
+Create a MySQL database using phpMyAdmin:
+
+- **Open phpMyAdmin** in your browser: `http://localhost/phpmyadmin`
+- **Click on "New"** in the left sidebar
+- **Enter database name**: `laravel_app` (or the name you used in `.env`)
+- **Click "Create"**
+
+Alternatively, you can create the database using SQL:
+
+- Go to the **SQL** tab in phpMyAdmin
+- Run this command:
+   ```sql
+   CREATE DATABASE bus_booking_system;
+   ```
+
+Make sure the database name matches the `DB_DATABASE` value in your `.env` file (see step 4).
+
+### 7. Run migrations
+
+```bash
+php artisan migrate
+```
+
+### 8. Seed the database (recommended)
+
+This will create roles, permissions, a super admin user, sample users.
+
+```bash
+php artisan db:seed
+```
+
+Or run migrations and seed together:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+**Note**: After seeding, you can login with the super admin account:
+- **Email**: `superadmin@example.com`
+- **Password**: `superAdmin@123`
+
+The seeder creates:
+- **Permissions**: `manage users`, `manage roles`, `assign roles`, `manage bookings`, `manage buses`.
+- **Roles**: Super Admin (with all permissions)
+- **Users**: Sample users with default `user` role.
+- **Location**: Tamil Nadu district names.
+## Running the Application
+
+### Start the development server
+
+```bash
+php artisan serve
+```
+
+The application will be available at `http://localhost:8000`
+
+
+## Features
+
+- Strong Password Validation. (must include uppercase, lowercase, number, symbol)
+- PDF Export functionality for bookings. (accessible to users with Manage Reports permission)
+- Sample QR Code added in user ticket emails.
+- Email Notifications for bookings and cancellations.
+- Frontend UI refinements. (responsive layout with only Bootstrap)
+- The project follows clear code separation, keeping Controllers, Services, Requests, and Models organized for maintainability and scalability.
+
+
+## Planned Pending Features
+- Scheduler to send weekly booking reports to all admins.
+- AJAX in Controllers for dynamic updates without page reload.
+- More unit and feature tests to improve application reliability.
+
 
 ## License
 
